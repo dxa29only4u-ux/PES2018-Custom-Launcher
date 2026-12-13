@@ -325,8 +325,8 @@ public final class MainActivity extends Activity {
             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
             long id = manager.enqueue(request);
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putLong(KEY_DOWNLOAD_ID, id).apply();
-            downloadStatus.setText("Download queued. File: Downloads/" + fileName + "\\nID: " + id
-                    + "\\nUse Refresh Download Status to check progress.");
+            downloadStatus.setText("Download queued. File: Downloads/" + fileName + "\nID: " + id
+                    + "\nUse Refresh Download Status to check progress.");
             downloadStatus.setTextColor(GREEN);
             Toast.makeText(this, "Download added to Android Download Manager.", Toast.LENGTH_LONG).show();
         } catch (RuntimeException e) {
@@ -370,7 +370,7 @@ public final class MainActivity extends Activity {
         try {
             cursor = manager.query(new DownloadManager.Query().setFilterById(id));
             if (cursor == null || !cursor.moveToFirst()) {
-                downloadStatus.setText("Download record not found. It may have been removed from Android Downloads.\\nID: " + id);
+                downloadStatus.setText("Download record not found. It may have been removed from Android Downloads.\nID: " + id);
                 downloadStatus.setTextColor(MUTED);
                 return;
             }
@@ -378,10 +378,10 @@ public final class MainActivity extends Activity {
             long downloaded = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
             long total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
             String progress = total > 0
-                    ? String.format(Locale.US, "\\nProgress: %.1f%%  (%s / %s)", downloaded * 100.0 / total,
+                    ? String.format(Locale.US, "\nProgress: %.1f%%  (%s / %s)", downloaded * 100.0 / total,
                             android.text.format.Formatter.formatFileSize(this, downloaded),
                             android.text.format.Formatter.formatFileSize(this, total))
-                    : "\\nReceived: " + android.text.format.Formatter.formatFileSize(this, downloaded);
+                    : "\nReceived: " + android.text.format.Formatter.formatFileSize(this, downloaded);
             String statusText;
             int color;
             if (status == DownloadManager.STATUS_SUCCESSFUL) {
@@ -399,8 +399,8 @@ public final class MainActivity extends Activity {
                 statusText = "Download in progress";
                 color = PURPLE;
             }
-            downloadStatus.setText(statusText + progress + "\\nDownload ID: " + id
-                    + "\\nLocation: Android Downloads");
+            downloadStatus.setText(statusText + progress + "\nDownload ID: " + id
+                    + "\nLocation: Android Downloads");
             downloadStatus.setTextColor(color);
         } catch (RuntimeException e) {
             downloadStatus.setText("Unable to read download status: " + safeMessage(e));
